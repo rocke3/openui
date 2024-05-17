@@ -495,6 +495,8 @@ class Server(uvicorn.Server):
     def install_signal_handlers(self):
         import signal
 
+import utils.transport
+import utils.session
         def shutdown_signal_handler(signum, frame):
             logger.warning("Shutting it down...")
             self.should_exit = True
